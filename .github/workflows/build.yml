@@ -10,8 +10,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Generate Release Keystore
         run: keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias mykey -storepass 123456 -keypass 123456 -dname "CN=ESCraft, OU=Dev, O=ESCraft, L=City, S=State, C=US"
       - name: Grant execute permission for gradlew
